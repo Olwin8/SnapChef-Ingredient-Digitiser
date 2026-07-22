@@ -1,6 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
 Flask
 Flask-CORS
 ultralytics
-opencv-python
+opencv-python-headless
 numpy
 Pillow
