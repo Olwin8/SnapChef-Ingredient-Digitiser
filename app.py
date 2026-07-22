@@ -15,14 +15,14 @@ CORS(app, resources={r"/api/*": {"origins": "*"}})
 # ============================================================
 # LOAD MODEL (ONCE)
 # ============================================================
-# Look for model in the same directory, or use environment variable
-MODEL_PATH = os.getenv('MODEL_PATH', 'best.pt')
+# Looks for 'snapchef_final_model.pt' by default, or reads from MODEL_PATH environment variable
+MODEL_PATH = os.getenv('MODEL_PATH', 'snapchef_final_model.pt')
 
 if not os.path.exists(MODEL_PATH):
-    raise FileNotFoundError(f"Model not found at {MODEL_PATH}")
+    raise FileNotFoundError(f"Model file not found at '{MODEL_PATH}'. Please ensure 'snapchef_final_model.pt' is in the root directory.")
 
 model = YOLO(MODEL_PATH)
-print(f"✅ YOLO model loaded from {MODEL_PATH}")
+print(f"✅ YOLO model loaded successfully from {MODEL_PATH}")
 
 # ============================================================
 # API ENDPOINTS
@@ -78,11 +78,9 @@ def fridge_predict():
         return jsonify({'error': str(e)}), 500
 
 # ============================================================
-# SERVE REACT FRONTEND (OPTIONAL – IF YOU WANT ALL-IN-ONE)
+# SERVE REACT FRONTEND (OPTIONAL)
 # ============================================================
-# If you want to serve a built React frontend from a 'dist' folder,
-# uncomment the lines below. Otherwise, the backend API only runs here.
-
+# If serving a built React frontend from a 'dist' folder, uncomment below:
 # from flask import send_from_directory
 # @app.route('/', defaults={'path': ''})
 # @app.route('/<path:path>')
@@ -96,6 +94,6 @@ def fridge_predict():
 # RUN THE APP
 # ============================================================
 if __name__ == '__main__':
-    # Use PORT environment variable (Render sets this automatically)
-    port = int(os.environ.get('PORT', 5000))
+    # Binds dynamically to Render's port (defaults to 10000)
+    port = int(os.environ.get('PORT', 10000))
     app.run(host='0.0.0.0', port=port, debug=False)
