@@ -1,6 +1,6 @@
-Flask==2.3.3
-Flask-CORS==4.0.0
-ultralytics==8.0.227
-opencv-python==4.8.1.78
-numpy==1.26.4
-Pillow==10.1.0
+Flask
+Flask-CORS
+ultralytics
+opencv-python
+numpy
+Pillow
