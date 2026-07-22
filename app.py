@@ -24,10 +24,10 @@ CORS(app, resources={r"/api/*": {"origins": "*"}})
 # LOAD MODEL (ONCE)
 # ============================================================
 # Looks for 'snapchef_final_model.pt' by default, or reads from MODEL_PATH environment variable
-MODEL_PATH = os.getenv('MODEL_PATH', 'best.pt')
+MODEL_PATH = os.getenv('MODEL_PATH', 'snapchef_final_model.pt')
 
 if not os.path.exists(MODEL_PATH):
-    raise FileNotFoundError(f"Model file not found at '{MODEL_PATH}'. Please ensure 'best.pt' is in the root directory.")
+    raise FileNotFoundError(f"Model file not found at '{MODEL_PATH}'. Please ensure 'snapchef_final_model.pt' is in the root directory.")
 
 model = YOLO(MODEL_PATH)
 print(f"✅ YOLO model loaded successfully from {MODEL_PATH}")
