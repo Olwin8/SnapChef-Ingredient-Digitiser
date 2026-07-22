@@ -1,4 +1,12 @@
 import os
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+os.environ["YOLO_CONFIG_DIR"] = "/tmp/Ultralytics"
+
 import cv2
 import numpy as np
 from ultralytics import YOLO
